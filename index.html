@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0508">
+  <meta name="description" content="Un mensaje bonito con un corazón dibujado en rojo sobre un plano cartesiano.">
+  <title>Mi corazón cabe en una ecuación ♥</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="hero-copy">
+      <p class="eyebrow reveal" style="--delay: 80ms">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        Para ti, con todo mi amor
+      </p>
+      <h1 class="reveal" style="--delay: 180ms">Mi corazón cabe en una <em>ecuación.</em></h1>
+      <p class="lead reveal" style="--delay: 300ms">No sé si el amor se pueda demostrar con números, pero esta curva lo intenta bastante bien.</p>
+    </header>
+
+    <figure class="plot-card reveal" style="--delay: 420ms" aria-labelledby="plot-heading">
+      <div class="plot-head">
+        <div class="plot-title">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <h2 id="plot-heading">Plano cartesiano</h2>
+        </div>
+        <button class="icon-btn" id="replay" type="button" aria-label="Volver a dibujar el corazón" title="Volver a dibujar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="canvas-wrap">
+        <div class="canvas-shell" id="canvas-shell" role="img" aria-label="Plano cartesiano con ejes de menos 2 a 2. Sobre él se dibuja en rojo la curva cerrada con forma de corazón dada por la ecuación: paréntesis x al cuadrado más y al cuadrado menos uno, paréntesis al cubo, menos x al cuadrado por y al cubo, igual a cero.">
+          <canvas id="plot-grid" aria-hidden="true"></canvas>
+          <canvas id="plot-heart" aria-hidden="true"></canvas>
+        </div>
+        <p class="whisper" id="whisper" aria-live="polite"></p>
+      </div>
+
+      <figcaption class="plot-foot">
+        <div class="equation-wrap">
+          <span class="equation-key" aria-hidden="true"></span>
+          <span class="equation">(x<sup>2</sup> + y<sup>2</sup> − 1)<sup>3</sup> − <span class="term">x<sup>2</sup>y<sup>3</sup></span> = 0</span>
+        </div>
+        <button class="love-btn" id="love-btn" type="button">
+          <span class="love-btn-heart" aria-hidden="true">♥</span>
+          Tócalo
+        </button>
+      </figcaption>
+    </figure>
+
+    <section class="love-note" aria-label="Un mensaje para ti">
+      <div class="note-divider reveal" style="--delay: 520ms" aria-hidden="true"></div>
+      <p class="reveal" style="--delay: 580ms">No necesito una fecha especial para recordarte lo mucho que te quiero. Me gusta cómo suena tu nombre, cómo se sienten tus abrazos y cómo mi día se vuelve más bonito cuando estás tú.</p>
+      <p class="reveal" style="--delay: 680ms">Si el amor tuviera una forma, creo que sería esta: empieza y termina en el mismo punto, se queda cerrada y en el centro solo hay un corazón.</p>
+      <p class="signature reveal" style="--delay: 780ms">Te quiero hoy, mañana y en todos los planos que existan. <span class="signature-name">— José</span></p>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="noscript">Activa JavaScript para ver cómo se dibuja el corazón en el plano. ♥</p>
+  </noscript>
+
+  <script src="curve.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

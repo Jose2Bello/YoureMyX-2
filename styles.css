@@ -1,0 +1,720 @@
+/* ==========================================================================
+   YoureMyX-2 — Mi corazón cabe en una ecuación
+   Estética sobria: vino profundo, marfil y un rojo de tinta.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0d090b;
+  --text: #f2e9e2;
+  --text-soft: #cbbdb6;
+  --text-muted: #a79791;
+  --accent: #d2938d;
+  --red: #b32335;
+  --red-deep: #8e1a29;
+
+  --font-display: "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(178, 35, 50, 0.55);
+  color: #fff8f4;
+}
+
+html {
+  min-width: 320px;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fondo mate con una luz tenue de vino, sin destellos. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 80% at 10% 0%, rgba(94, 38, 45, 0.32), transparent 58%),
+    radial-gradient(80% 80% at 92% 98%, rgba(72, 29, 35, 0.26), transparent 62%),
+    linear-gradient(145deg, #110c0e 0%, #0c0809 55%, #0f0a0c 100%);
+}
+
+/* Textura fina tipo papel. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* ==========================================================================
+   Composición principal
+   ========================================================================== */
+
+.page {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  grid-template-areas:
+    "copy plot"
+    "note plot";
+  align-content: center;
+  column-gap: clamp(2.5rem, 5vw, 4.75rem);
+  row-gap: 1.75rem;
+  width: min(100% - 3rem, 1200px);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5.5vh, 4.25rem);
+}
+
+.hero-copy {
+  grid-area: copy;
+  align-self: end;
+  min-width: 0;
+}
+
+.love-note {
+  grid-area: note;
+  align-self: start;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Texto de portada
+   ========================================================================== */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 1.2rem;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.eyebrow-line {
+  flex: none;
+  width: 2.1rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(210, 147, 141, 0), rgba(210, 147, 141, 0.75));
+}
+
+h1 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.1vw, 4.35rem);
+  font-weight: 400;
+  letter-spacing: -0.032em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+h1 em {
+  padding-right: 0.05em;
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.lead {
+  max-width: 44ch;
+  margin: 1.35rem 0 0;
+  color: var(--text-soft);
+  font-size: clamp(1rem, 1.24vw, 1.075rem);
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Carta con el plano cartesiano
+   ========================================================================== */
+
+.plot-card {
+  position: relative;
+  grid-area: plot;
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  max-width: 590px;
+  margin: 0;
+  padding: 16px 16px 8px;
+  border: 1px solid rgba(242, 233, 226, 0.11);
+  border-radius: 24px;
+  background: linear-gradient(160deg, #181214 0%, #120d0f 100%);
+  box-shadow:
+    0 32px 72px -38px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.plot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2px 4px 13px 8px;
+}
+
+.plot-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.plot-title h2 {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.signal-dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.icon-btn {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(242, 233, 226, 0.14);
+  border-radius: 50%;
+  background: transparent;
+  color: #b9a8a2;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Zona de toque algo mayor que el círculo visible. */
+.icon-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
+.icon-btn svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.icon-btn:hover {
+  border-color: rgba(210, 147, 141, 0.45);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+}
+
+.icon-btn:hover svg {
+  transform: rotate(-90deg);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* --- Lienzo ------------------------------------------------------------- */
+
+.canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(242, 233, 226, 0.08);
+  border-radius: 14px;
+  background: #0c0809;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.canvas-shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.canvas-shell canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#plot-heart {
+  transform-origin: var(--heart-x, 50%) var(--heart-y, 47.3%);
+  will-change: transform;
+}
+
+.canvas-shell.is-complete #plot-heart {
+  animation: heartbeat 2.9s cubic-bezier(0.3, 0.6, 0.3, 1) infinite;
+}
+
+/* Mensajito que aparece al tocar el corazón. */
+.whisper {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  z-index: 5;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  margin: 0;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid rgba(242, 233, 226, 0.14);
+  border-radius: 8px;
+  background: #1b1416;
+  color: #efe5de;
+  font-size: 0.79rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s var(--ease-out);
+}
+
+.whisper.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* --- Pie de la tarjeta: ecuación y botón -------------------------------- */
+
+.plot-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1rem;
+  margin-top: 14px;
+  padding: 13px 4px 6px 6px;
+  border-top: 1px solid rgba(242, 233, 226, 0.075);
+}
+
+.equation-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.equation-key {
+  flex: none;
+  width: 22px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b32335, #8e1a29);
+}
+
+.equation {
+  color: #e8dcd5;
+  font-family: var(--font-display);
+  font-size: clamp(0.94rem, 1.35vw, 1.06rem);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.equation sup {
+  position: relative;
+  top: -0.08em;
+  margin-left: 0.03em;
+  font-size: 0.62em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.equation .term {
+  white-space: nowrap;
+}
+
+.love-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-left: auto;
+  padding: 0.62rem 1rem;
+  border: 1px solid rgba(242, 233, 226, 0.16);
+  border-radius: 9px;
+  background: #9c2232;
+  color: #f7efea;
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s var(--ease-out);
+}
+
+.love-btn:hover {
+  border-color: rgba(242, 233, 226, 0.26);
+  background: #ae2a3b;
+  transform: translateY(-1px);
+}
+
+.love-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.love-btn-heart {
+  display: inline-block;
+  color: #e0a39d;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.icon-btn:focus-visible,
+.love-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Nota de amor
+   ========================================================================== */
+
+.note-divider {
+  width: 2.75rem;
+  height: 1px;
+  margin-bottom: 1.25rem;
+  background: #a63a46;
+  opacity: 0.9;
+}
+
+.love-note p {
+  max-width: 50ch;
+  margin: 0;
+  color: #c8b9b2;
+  font-size: clamp(0.95rem, 1.08vw, 1rem);
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.love-note p + p {
+  margin-top: 0.9rem;
+}
+
+.love-note .signature {
+  margin-top: 1.15rem;
+  color: #e9ddd6;
+  font-weight: 500;
+}
+
+.signature-name {
+  display: inline-block;
+  margin-left: 0.12rem;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.2em;
+  font-style: italic;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Aviso sin JavaScript
+   ========================================================================== */
+
+.noscript {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(210, 147, 141, 0.32);
+  border-radius: 10px;
+  background: #1b1416;
+  color: #efe5de;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+/* ==========================================================================
+   Animaciones
+   ========================================================================== */
+
+.reveal {
+  animation: rise-in 0.8s var(--ease-out) backwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  26%,
+  100% {
+    transform: scale(1);
+  }
+  34% {
+    transform: scale(1.018);
+  }
+  42% {
+    transform: scale(0.997);
+  }
+  50% {
+    transform: scale(1.01);
+  }
+  62% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   Adaptación a pantallas
+   ========================================================================== */
+
+/* Portátiles con poca altura: que todo quepa en una sola vista. */
+@media (min-width: 961px) and (max-height: 800px) {
+  .page {
+    row-gap: 1.35rem;
+    padding-block: 1.75rem;
+  }
+
+  .plot-card {
+    max-width: 568px;
+  }
+
+  h1 {
+    font-size: clamp(2.85rem, 4.7vw, 3.95rem);
+  }
+
+  .lead {
+    margin-top: 1.1rem;
+  }
+
+  .love-note p {
+    line-height: 1.64;
+  }
+
+  .love-note p + p {
+    margin-top: 0.72rem;
+  }
+
+  .love-note .signature {
+    margin-top: 0.9rem;
+  }
+}
+
+/* Tabletas y móviles: portada, corazón y mensaje, en ese orden. */
+@media (max-width: 960px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "plot"
+      "note";
+    align-content: start;
+    row-gap: 2.1rem;
+    width: min(100% - 2.5rem, 620px);
+    min-height: 100svh;
+    padding-block: 3rem 3.5rem;
+  }
+
+  .hero-copy,
+  .plot-card,
+  .love-note {
+    align-self: auto;
+    justify-self: stretch;
+  }
+
+  .plot-card {
+    max-width: none;
+  }
+
+  h1 {
+    font-size: clamp(2.7rem, 9.8vw, 4.2rem);
+  }
+
+  .lead {
+    max-width: 50ch;
+  }
+
+  .love-note p {
+    max-width: 56ch;
+  }
+}
+
+@media (max-width: 520px) {
+  .page {
+    row-gap: 1.8rem;
+    width: min(100% - 2rem, 620px);
+    padding-block: 2.15rem 2.9rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 1rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+  }
+
+  h1 {
+    font-size: clamp(2.55rem, 11vw, 3.7rem);
+  }
+
+  .plot-card {
+    padding: 13px 13px 7px;
+    border-radius: 20px;
+  }
+
+  .plot-head {
+    padding: 2px 2px 11px 6px;
+  }
+
+  .canvas-wrap {
+    border-radius: 12px;
+  }
+
+  .plot-foot {
+    gap: 0.7rem;
+    margin-top: 12px;
+    padding: 12px 2px 6px 4px;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 430px) {
+  .plot-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+    padding-top: 13px;
+  }
+
+  .equation-wrap {
+    justify-content: center;
+  }
+
+  .equation {
+    font-size: 0.97rem;
+  }
+
+  .love-btn {
+    align-self: center;
+    width: auto;
+    min-width: 148px;
+    margin: 0.15rem auto 0;
+    padding: 0.7rem 1.5rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .page {
+    width: min(100% - 1.5rem, 620px);
+  }
+
+  .plot-card {
+    padding: 11px 11px 7px;
+  }
+
+  .equation-wrap {
+    gap: 0.45rem;
+  }
+
+  .equation-key {
+    width: 14px;
+  }
+
+  .equation {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .canvas-shell.is-complete #plot-heart {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .icon-btn,
+  .icon-btn svg,
+  .love-btn,
+  .whisper {
+    transition: none !important;
+  }
+}
